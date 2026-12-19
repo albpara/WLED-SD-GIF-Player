@@ -1,0 +1,13 @@
+{
+  "name": "WLED-SD-GIF-Player",
+  "version": "1.2.0",
+  "description": "WLED 16 usermod: plays GIFs from an SD card on a 2D matrix, on its own. SD/MMC 1-bit, PSRAM preload, GIF list kept on the card and written only when the GIFs change.",
+  "build": {
+    "libArchive": false,
+    "srcFilter": [
+      "+<*.cpp>",
+      "-<test/>"
+    ]
+  },
+  "dependencies": {}
+}

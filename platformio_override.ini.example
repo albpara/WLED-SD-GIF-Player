@@ -1,0 +1,24 @@
+; Example platformio_override.ini for WLED 16: copy (or merge) it into the WLED source folder.
+; Build:  pio run -e sd_gif
+; Flash:  upload .pio/build/sd_gif/firmware.bin on WLED's Update page
+
+[platformio]
+default_envs = sd_gif
+
+[env:sd_gif]
+; Waveshare ESP32-S3-RGB-Matrix. Other boards: extend your own ESP32 / ESP32-S3 env with PSRAM.
+extends = env:waveshare_esp32s3_32MB_hub75
+
+; custom_usermods replaces the list of the env it extends, so keep the ones it had.
+; Don't add WLED's stock sd_card usermod: this one mounts the card itself.
+custom_usermods =
+  Internal_Temperature
+  audioreactive = https://github.com/MoonModules/WLED-AudioReactive-Usermod#171c0bbc2bc47e2c11ae203dd00beed82865df2b
+  WLED-SD-GIF-Player = https://github.com/albpara/WLED-SD-GIF-Player
+  ; or a local copy (the name before "=" must match "name" in library.json):
+  ; WLED-SD-GIF-Player = symlink:///path/to/WLED-SD-GIF-Player
+
+; Other SD pins (defaults: the env's UM_SD_* flags, else Waveshare's CLK 1, CMD 44, D0 17, D3 14).
+; They can also be changed later in Config -> Usermods.
+;build_flags = ${env:waveshare_esp32s3_32MB_hub75.build_flags}
+;  -D SDGIF_PIN_CLK=1 -D SDGIF_PIN_CMD=44 -D SDGIF_PIN_D0=17 -D SDGIF_PIN_D3=14
