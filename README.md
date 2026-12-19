@@ -1,6 +1,8 @@
 # WLED SD GIF Player
 
-A [WLED](https://github.com/wled/WLED) 16 usermod that plays GIFs from an SD card on an LED matrix, on its own: no PC or phone sending anything.
+A [WLED](https://github.com/wled/WLED) 16.x usermod that plays GIFs from an SD card on an LED matrix, on its own: no PC or phone sending anything.
+
+<img width="536" height="561" alt="imagen" src="https://github.com/user-attachments/assets/66487c85-e7c8-4edf-823c-41e819b5e5d6" />
 
 Made for the **Waveshare ESP32-S3-RGB-Matrix** (128×32 HUB75), whose TF slot gives the default pins. Any ESP32 or ESP32-S3 with an SD/MMC slot and PSRAM can use it.
 
